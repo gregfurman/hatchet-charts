@@ -1,0 +1,19 @@
+name: Helm PR auto-creation
+
+on:
+  image_version:
+    names:
+      - "ghcr.io/hatchet-dev/hatchet/hatchet-engine"
+    versions:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  open-pull-request:
+    name: Open Helm chart PR
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Triggered. Event payload:"
+      - run: echo '${{ toJSON(github.event) }}'
